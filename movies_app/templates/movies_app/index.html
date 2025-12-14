@@ -1,0 +1,29 @@
+{% extends 'movies_app/base.html' %}
+{% load static %}
+{% block content %}
+{% if user.is_authenticated %}
+<p>Welcome back {{ user.username }}</p>
+{% else %}
+<a href="#">Sign In</a>
+{% endif %}
+<h2>Most Rated Movies</h2>
+{% if user.is_superuser %}
+    <a  href="../movies">
+        <button>Movies List</button>
+    </a>
+{% else %}
+    <span>You do not have access to the admin site</span>
+{% endif %}
+
+<div class="movie-container">
+{% for movie in movies %} 
+<div class="card">
+<img src="{% static movie.image_path %}" width="200px" alt="{{ movie.movie_name }}">
+{{ movie.movie_name }}
+<span>{{ movie.genre }}</span>
+</div>
+{% endfor %}
+</div>
+<p>The entry form is down below</p>
+
+{% endblock %}

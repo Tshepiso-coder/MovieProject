@@ -1,0 +1,33 @@
+{% extends 'movies_app/base.html' %}
+{%  block content %}
+<table class="table">
+    <thead>
+        <tr>
+            <td>Title</td>
+            <td>Year of Release</td>
+            <td>Genre</td>
+            <td>Rating</td>
+            <td>User</td>
+            <td>Image</td>
+            <td>Row_ID</td>
+            <td></td>
+            <td></td>
+
+        </tr>
+    </thead>
+    <tbody id = "movie-table-body">
+        {% if movies %}
+            {% for movie in movies %}
+                {% include 'movies_app/movie_row.html' %}
+            {% endfor %}
+        {% endif%}
+    </tbody>
+</table>
+<button type="button" onclick="dialog_new.showModal()" 
+hx-get="{% url 'movie_add'%}" 
+hx-target="#dialog_new">New Movie</button>
+<dialog id="dialog_new">
+<span>New Movie Details</span>
+{% include 'movies_app/movie_entry.html' %}
+</dialog>
+{% endblock %}
