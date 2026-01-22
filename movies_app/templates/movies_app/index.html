@@ -2,18 +2,32 @@
 {% load static %}
 {% block content %}
 {% if user.is_authenticated %}
-<p>Welcome back {{ user.username }}</p>
+<div class="header-container">
+    <div>
+    <h1>🍿 Fresh Popcorn 🍿 Movies Ratings</h1>
+    </div>
+    <div>
+        <p>Welcome back {{ user.username }}</p>
+    </div>
+</div>
+
 {% else %}
-<a href="#">Sign In</a>
+<a href="./admin">Sign In</a>
 {% endif %}
-<h2>Most Rated Movies</h2>
-{% if user.is_superuser %}
-    <a  href="../movies">
-        <button>Movies List</button>
-    </a>
-{% else %}
-    <span>You do not have access to the admin site</span>
-{% endif %}
+<div class="header-container">
+    <h3>Most Popular Movies</h3>
+    <div>
+        {% if user.is_superuser %}
+        <a href="../movies">
+            <button class="btn">Movies List</button>
+        </a>
+        {% else %}
+        <span>You do not have access to the admin site</span>
+        {% endif %}
+    
+    </div>
+</div>
+
 
 <div class="movie-container">
 {% for movie in movies %} 
@@ -24,6 +38,5 @@
 </div>
 {% endfor %}
 </div>
-<p>The entry form is down below</p>
 
 {% endblock %}

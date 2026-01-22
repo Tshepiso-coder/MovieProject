@@ -1,13 +1,21 @@
 <tr>
     <td>{{ movie.title }}</td>
-    <td>{{ movie.year }}</td>
+    <td class="item">{{ movie.year }}</td>
     <td>{{ movie.genre }}</td>
     <td>{{ movie.get_rating_display }}</td>
     <td>{{ movie.review_by }}</td>    
     <td>{{ movie.image_path }}</td>
-    <td>{{ movie.pk }}</td>
-    <td></td>
-    <td>
+    <td class="item">
+        <button type="button" onclick="dialog_update.showModal()"
+            hx-post="{% url 'movie_update' pk=movie.pk %}"
+            hx-target="#dialog_update"
+            hx-headers='{"X-CSRFToken":"{{ csrf_token }}"}'
+            hx-on::after-request="if(event.detail.successful) this.closest('tr').remove();"
+            >
+            Update
+        </button>
+    </td>
+    <td class="item">
         <button type="button"
         hx-delete="{% url 'movie_delete' pk=movie.pk %}" 
         hx-confirm="Are you sure you wish to delete this movie?"

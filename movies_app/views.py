@@ -29,12 +29,12 @@ def index(request):
 
 def movie_list(request): 
     movies = Movie.objects.all()
-    context = {"movies": movies}   
+    context = {"movies": movies,
+               "movie_pk": 62}   
     return render(request, "movies_app/movie_list.html", context)
 
 def movie_add(request): 
     if request.method != 'POST':
-        print("Not a post")
         form = MovieEntryForm()
     else:
         form = MovieEntryForm(data=request.POST)
@@ -44,20 +44,40 @@ def movie_add(request):
             print(new_entry.review_by)
             new_entry.save()
             context={"movie":new_entry}
-            response=render(request,"movies_app/movie_row.html", context)
+            response=render(request,"movies_app/partials/movie_row.html", context)
             response['HX-Trigger'] = 'success'
             return response
-            # return redirect("../movies")
 
     context = {"form": form}
-    return render(request, 'movies_app/movie_entry.html', context)    
+    return render(request, 'movies_app/partials/movie_entry.html', context)    
 
 @require_http_methods('DELETE')
 def movie_delete(request, pk):
-    movie = get_object_or_404(Movie, pk=pk, review_by=request.user)    
+    movie = get_object_or_404(Movie, pk=pk) 
+    print(f"Movie to delete: {movie}")   
     movie.delete()
     response = HttpResponse(status=204)
     response['HX-Trigger'] = "movie-deleted"
     response['HX-Refresh'] = 'true'
     return response
+
+
+def movie_update(request, pk):
+    movie = get_object_or_404(Movie, pk=pk)   
+    print(f"Movie to update: {movie.title} [{movie.pk}] user: {request.user.username}")
+    if request.method =='POST':
+        print("POST method used")
+        form = MovieEntryForm(request.POST, instance=movie)
+        if form.is_valid():
+            movie = form.save()
+            response = HttpResponse(status=204)
+            response['HX-Trigger'] = 'success'
+            response['HX-Refresh'] = 'true'
+            return response
+    context = {'form': MovieEntryForm(instance=movie),
+               'movie': movie,
+               'movie_pk': movie.pk}
+    return render(request,"movies_app/partials/movie_update.html", context)
+
+
                                  

@@ -1,0 +1,15 @@
+
+<span class="dialog-title">Add New Movie</span>
+<form
+    hx-post="{% url 'movie_update' pk=movie_pk %}" 
+    hx-target="#movie-table-body"
+    hx-swap="afterbegin"
+    hx-encoding="multipart/form-data"
+    hx-on:success="dialog_update.close(); this.reset()">
+    {% csrf_token %}
+    <div class="entry-form-container">
+        {{ form.as_div }}
+    </div>
+    <button type="submit" onclick="dialog_update.close()">UPDATE</button>
+    <button type="button" onclick="dialog_update.close()">CANCEL</button>
+</form>

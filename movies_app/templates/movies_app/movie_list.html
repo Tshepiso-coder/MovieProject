@@ -1,33 +1,47 @@
 {% extends 'movies_app/base.html' %}
 {%  block content %}
+
+<h1>🍿 Fresh Popcorn 🍿 Movies Ratings</h1>
+<div class="btn-container">
+    <a href="../">
+        <button class="btn">Home</button>
+    </a>
+    <button type="button" onclick="dialog_new.showModal()" 
+        hx-get="{% url 'movie_add'%}" 
+        hx-target="#dialog_new"
+        class="btn">Add Movie
+    </button>
+</div>
+
 <table class="table">
-    <thead>
+    <thead  class="movie-heading">
         <tr>
-            <td>Title</td>
-            <td>Year of Release</td>
-            <td>Genre</td>
-            <td>Rating</td>
-            <td>User</td>
-            <td>Image</td>
-            <td>Row_ID</td>
-            <td></td>
-            <td></td>
+            <th>Title</th>
+            <th>Year of Release</th>
+            <th>Genre</th>
+            <th>Rating</th>
+            <th>User</th>
+            <th>Image</th>
+            <th></th>
+            <th></th>
 
         </tr>
     </thead>
-    <tbody id = "movie-table-body">
+    <tbody id = "movie-table-body" class="movie-item">
         {% if movies %}
             {% for movie in movies %}
-                {% include 'movies_app/movie_row.html' %}
+                {% include 'movies_app/partials/movie_row.html' %}
             {% endfor %}
         {% endif%}
     </tbody>
 </table>
-<button type="button" onclick="dialog_new.showModal()" 
-hx-get="{% url 'movie_add'%}" 
-hx-target="#dialog_new">New Movie</button>
+
 <dialog id="dialog_new">
-<span>New Movie Details</span>
-{% include 'movies_app/movie_entry.html' %}
+    <span>New Movie Details</span>
+    {% include 'movies_app/partials/movie_entry.html' %}
+</dialog>
+<dialog id="dialog_update">
+    <span>Update Movie Details</span>
+    {% include 'movies_app/partials/movie_update.html' %}
 </dialog>
 {% endblock %}

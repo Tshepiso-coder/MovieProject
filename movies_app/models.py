@@ -27,4 +27,4 @@ class Movie(models.Model):
         (5, "🍿🍿🍿🍿🍿"),
     ))
 
-# Create your models here.
+

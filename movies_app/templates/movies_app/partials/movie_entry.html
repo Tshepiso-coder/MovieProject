@@ -1,13 +1,15 @@
 
 <span class="dialog-title">Add New Movie</span>
-<form hx-post="{% url 'movie_add' %}" 
+<form
+    hx-post="{% url 'movie_add' %}" 
     hx-target="#movie-table-body"
     hx-swap="afterbegin"
     hx-encoding="multipart/form-data"
     hx-on:success="dialog_new.close(); this.reset()">
     {% csrf_token %}
-    <div class="form-container">
+    <div class="entry-form-container">
         {{ form.as_div }}
     </div>
     <button type="submit" onclick="dialog_new.close()">SAVE</button>
+    <button type="button" onclick="dialog_new.close()">CANCEL</button>
 </form>
